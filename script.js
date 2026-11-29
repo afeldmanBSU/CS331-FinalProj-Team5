@@ -17,8 +17,8 @@ const connections = [
 // Create a stage (container for all layers)
 const stage = new Konva.Stage({
   container: 'container',
-  width: 1000,
-  height: 1000,
+  width: window.innerWidth,
+  height: window.innerHeight,
 });
 
 // Create a layer
