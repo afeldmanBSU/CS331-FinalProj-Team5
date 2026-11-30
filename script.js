@@ -1,10 +1,10 @@
 // Data store for nodes and connections
 const nodes = [
-  { id: 'box1', x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: 'cornflowerblue' },
-  { id: 'box2', x: 200, y: 500, width: 100, height: 80, text: 'Log In', color: 'crimson' },
-  { id: 'box3', x: 350, y: 500, width: 100, height: 80, text: 'Landing Page', color: 'mediumseagreen' },
-  { id: 'box4', x: 500, y: 400, width: 100, height: 80, text: 'Password Reset', color: 'orange' },
-  { id: 'box5', x: 500, y: 600, width: 100, height: 80, text: 'Shopping Cart', color: 'orange' }
+  { id: 'box1', x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { id: 'box2', x: 200, y: 500, width: 100, height: 80, text: 'Log In', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { id: 'box3', x: 350, y: 500, width: 100, height: 80, text: 'Landing Page', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { id: 'box4', x: 500, y: 400, width: 100, height: 80, text: 'File Server', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { id: 'box5', x: 500, y: 600, width: 100, height: 80, text: 'User Accounts', color: '#2f3744', stroke: 'white', strokeWidth: 1 }
 ];
 
 const connections = [
@@ -27,27 +27,40 @@ const fgLayer = new Konva.Layer();
 stage.add(bgLayer);
 stage.add(fgLayer);
 
+stage.container().style.backgroundColor = '#1e293b';
+
 // Create a background rectangle that matches stage dimensions
 const bgRect = new Konva.Rect({
   x: 0,
   y: 0,
   width: stage.width(),
   height: stage.height(),
-  fill: '#848994',
-  listening: false, // Prevents the background from blocking mouse events on shapes above it
-  draggable: false,
+  fillLinearGradientStartPoint: { x: 0, y: 0 },
+  fillLinearGradientEndPoint: { x: stage.width(), y: stage.height() },
+  fillLinearGradientColorStops: [
+    0, '#1e293b',
+    0.5, '#0f172a',
+    1, 'rgba(15, 23, 42, 0)',
+  ],
+  listening: false,
 });
+bgLayer.add(bgRect);
 
 // Add it to the layer FIRST so it stays in the background
 bgLayer.add(bgRect)
 
-stage.draggable(false);
+stage.on('dragmove', () => {
+  background.absolutePosition({ x: 0, y: 0 });
+});
 
 const nodeMap = new Map(); // Quick lookup by ID: id -> Konva.Group
 const arrowMap = new Map(); // Quick lookup by ID: id -> Konva.Arrow
 
 // 1. Create Nodes (Boxes)
 nodes.forEach(data => {
+  const defaultStroke = data.stroke ?? 'transparent';
+  const defaultStrokeWidth = data.strokeWidth ?? 1;
+  
   const group = new Konva.Group({
     x: data.x,
     y: data.y,
@@ -59,6 +72,8 @@ nodes.forEach(data => {
     width: data.width,
     height: data.height,
     fill: data.color,
+    stroke: data.stroke,
+    strokeWidth: data.strokeWidth,
     cornerRadius: 4,
     shadowBlur: 5,
   });
@@ -71,6 +86,26 @@ nodes.forEach(data => {
     verticalAlign: 'middle',
     fill: 'white',
     fontSize: 14,
+  });
+
+  group.on('mouseover', function changeStroke() {
+    const targetRect = this.findOne(`#${data.id}-rect`);
+    if (!targetRect) return;
+    targetRect.stroke('#f88e38');
+    targetRect.fill('#f88e388a');
+    targetRect.strokeWidth(2);
+    targetRect.dash([6, 4]);
+    document.body.style.cursor = 'pointer';
+  });
+
+  group.on('mouseout', function resetStroke() {
+    const targetRect = this.findOne(`#${data.id}-rect`);
+    if (!targetRect) return;
+    targetRect.stroke(defaultStroke);
+    targetRect.fill('#2f3744');
+    targetRect.strokeWidth(defaultStrokeWidth);
+    targetRect.dash([]);
+    document.body.style.cursor = 'default';
   });
 
   group.add(rect);
@@ -130,17 +165,33 @@ numPrinciples = 3;
 principle1List = [1, 1, 0, 0];
 principle2List = [1, 0, 0, 1];
 principle3List = [0, 0, 1, 1];
+principle4List = [1, 1, 0, 0];
+principle5List = [1, 0, 0, 1];
+principle6List = [0, 0, 1, 1];
+principle7List = [1, 1, 0, 0];
+principle8List = [1, 0, 0, 1];
+
 
 const principleLists = {
   1: principle1List,
   2: principle2List,
   3: principle3List,
+  4: principle1List,
+  5: principle2List,
+  6: principle3List,
+  7: principle1List,
+  8: principle2List,
 };
 
 const principleStates = {
   1: true,
   2: true,
   3: true,
+  4: true,
+  5: true,
+  6: true,
+  7: true,
+  8: true,
 };
 
 function updateAllArrowColors() {
@@ -188,3 +239,6 @@ const flowAnim = new Konva.Animation((frame) => {
 
 flowAnim.start();
 
+function Playbutton() {
+  this.value = "pause_circle";
+}

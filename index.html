@@ -6,64 +6,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <script src="https://unpkg.com/konva@10/konva.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=play_arrow" />
     <link rel="stylesheet" href="styles.css">
 
 </head>
 
 <body>
     <article>
-        
         <section id="switches">
-            <label class="switchLabel" for="principle1">Principle 1</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(1)" checked>
-                <span class="slider round"></span>
-            </label>
-            <br><br>
-            
-            <label class="switchLabel" for="principle2">Principle 2</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(2)" checked>
-                <span class="slider round"></span>
-            </label>
-            <br><br>
-            
-            <label class="switchLabel" for="principle3">Principle 3</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(3)" checked>
-                <span class="slider round"></span>
-            </label>
+            <form autocomplete="off">
+                <label class="switchLabel" for="principle1">Principle of Least Privilege</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(1)" checked>
+                    <span class="slider round"></span>
+                </label>
+                <br><br>
 
-            <label class="switchLabel" for="principle4">Principle 4</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(4)" checked>
-                <span class="slider round"></span>
-            </label>
+                <label class="switchLabel" for="principle2">Principle of Open Design</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(2)" checked>
+                    <span class="slider round"></span>
+                </label>
+                <br><br>
 
-            <label class="switchLabel" for="principle5">Principle 5</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(5)" checked>
-                <span class="slider round"></span>
-            </label>
+                <label class="switchLabel" for="principle3">Principle of Separation of Privilege</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(3)" checked>
+                    <span class="slider round"></span>
+                </label>
 
-            <label class="switchLabel" for="principle6">Principle 6</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(6)" checked>
-                <span class="slider round"></span>
-            </label>
+                <label class="switchLabel" for="principle4">Principle of Fail-Safe Defaults</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(4)" checked>
+                    <span class="slider round"></span>
+                </label>
 
-            <label class="switchLabel" for="principle7">Principle 7</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(7)" checked>
-                <span class="slider round"></span>
-            </label>
+                <label class="switchLabel" for="principle5">Principle of Least Common Mechanism</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(5)" checked>
+                    <span class="slider round"></span>
+                </label>
 
-            <label class="switchLabel" for="principle8">Principle 8</label>
-            <label class="switch">
-                <input type="checkbox" onclick="Togglebutton(8)" checked>
-                <span class="slider round"></span>
-            </label>
+                <label class="switchLabel" for="principle6">Principle of Economy of Mechanism</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(6)" checked>
+                    <span class="slider round"></span>
+                </label>
 
+                <label class="switchLabel" for="principle7">Principle of Least Astonishment</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(7)" checked>
+                    <span class="slider round"></span>
+                </label>
+
+                <label class="switchLabel" for="principle8">Principle of Complete Mediation</label>
+                <label class="switch">
+                    <input type="checkbox" onclick="Togglebutton(8)" checked>
+                    <span class="slider round"></span>
+                </label>
+            </form>
         </section>
 
         <section>
@@ -71,6 +72,9 @@
         </section>
 
     </article>
+
+    <div><input type="button" id="playButton" onclick="Playbutton()" class="material-symbols-outlined" value="play_arrow"></div>
+    
 
     <script src="script.js"></script>
 </body>

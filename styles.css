@@ -84,7 +84,15 @@ label {
   justify-content: center;
 }
 
-
+#playButton {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  width: 5rem;
+  height: 5rem;
+  background-color: green;
+  border-radius: 1rem;
+}
 
 
 /* The switch - the box around the slider */
