@@ -84,14 +84,25 @@ label {
   justify-content: center;
 }
 
-#playButton {
+/* Play button and the other map controls, together in the map's bottom-right corner */
+#map-controls {
   position: absolute;
   bottom: 5%;
   right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#playButton {
   width: 5rem;
   height: 5rem;
   background-color: green;
   border-radius: 1rem;
+  border: none;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
 }
 
 
@@ -156,4 +167,217 @@ input:checked + .slider:before {
 
 .slider.round:before {
   border-radius: 50%;
+}
+
+
+/* ---------- Page layout: switches | map | agent feed ---------- */
+html, body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+article {
+  height: 100vh;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 5fr) clamp(300px, 24vw, 400px);
+}
+
+#switches {
+  overflow-y: auto;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+#map {
+  position: relative;
+  min-width: 0;
+}
+
+#container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Map controls (next to the play button) ---------- */
+#map-controls button {
+  font-family: inherit;
+  height: 3rem;
+  padding: 0 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-next {
+  border: none;
+  background: #2196F3;
+  color: white;
+  font-weight: 700;
+}
+
+.btn-next:disabled {
+  background: #334155;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.btn-reset {
+  border: 1px solid #64748b;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#map-controls button:focus-visible,
+#playButton:focus-visible,
+.switch input:focus-visible + .slider {
+  outline: 3px solid #f88e38;
+  outline-offset: 2px;
+}
+
+/* ---------- Agent feed ---------- */
+#feed-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-left: 1px solid #334155;
+}
+
+.feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.feed-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#agent-status {
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+#agent-status[data-status="arming"],
+#agent-status[data-status="probing"],
+#agent-status[data-status="paused"] {
+  color: #FBBF24;
+}
+
+#agent-status[data-status="finished"] {
+  color: #e2e8f0;
+}
+
+.feed-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #94a3b8;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #334155;
+}
+
+#feed {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.feed-idle {
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 3px solid #334155;
+  opacity: 0.55;
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.entry-step {
+  flex: none;
+  white-space: nowrap;
+}
+
+.entry-principle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-text {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.badge {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge.info { background: #475569; color: #e2e8f0; }
+.badge.probe { background: #FBBF24; color: #1A1206; }
+.badge.blocked { background: #60A5FA; color: #06142A; }
+.badge.breach { background: #F87171; color: #2A0805; }
+.badge.patch { background: #4ADE80; color: #062A14; }
+
+/* The newest move is the one the room should be reading */
+.entry.newest {
+  opacity: 1;
+  gap: 8px;
+  padding: 12px 14px;
+  border-left-width: 6px;
+  border-radius: 0 8px 8px 0;
+  background: #1e293b;
+}
+
+.entry.newest .entry-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.entry.newest.info { border-left-color: #94a3b8; }
+.entry.newest.probe { border-left-color: #FBBF24; }
+.entry.newest.blocked { border-left-color: #60A5FA; }
+.entry.newest.breach { border-left-color: #F87171; }
+.entry.newest.patch { border-left-color: #4ADE80; }
+
+/* ---------- Short screens (e.g. 1280x720 projectors) ---------- */
+@media (max-height: 820px) {
+  #switches { padding: 10px 16px; }
+  label { margin-bottom: 0.3rem; }
+  .switchLabel { font-size: 14px; }
+  .switch { width: 50px; height: 26px; }
+  .slider:before { height: 20px; width: 20px; left: 3px; bottom: 3px; }
+  input:checked + .slider:before { transform: translateX(24px); }
+  #playButton { width: 4rem; height: 4rem; font-size: 2.5rem; }
+  #map-controls button { height: 2.5rem; }
+  .entry.newest .entry-text { font-size: 17px; }
 }
