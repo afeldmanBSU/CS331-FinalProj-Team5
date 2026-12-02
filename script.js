@@ -1,6 +1,6 @@
 // Data store for nodes and connections
 const nodes = [
-  { id: 'box1', x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { id: 'box1', x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: '#2f3744', stroke: 'white', strokeWidth: 1},
   { id: 'box2', x: 200, y: 500, width: 100, height: 80, text: 'Log In', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
   { id: 'box3', x: 350, y: 500, width: 100, height: 80, text: 'Landing Page', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
   { id: 'box4', x: 500, y: 400, width: 100, height: 80, text: 'File Server', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
@@ -132,6 +132,7 @@ connections.forEach(conn => {
     fill: 'green',
     stroke: 'green',
     strokeWidth: 4,
+    value: true,
   });
 
   bgLayer.add(arrow);
@@ -214,12 +215,22 @@ function updateAllArrowColors() {
     // Skip arrows with no associated principles, or color green only when every linked principle is true
     if (associatedCount === 0) continue;
 
-    const targetColor = allTrue ? 'green' : 'red';
-    arrow.to({
-      fill: targetColor,
-      stroke: targetColor,
-      duration: 1,
-    });
+    if (allTrue) {
+      arrow.to({
+        fill: 'green',
+        stroke: 'green',
+        value: true,
+        duration: 0.5,
+      });
+    }
+    else {
+      arrow.to({
+        fill: 'red',
+        stroke: 'red',
+        value: false,
+        duration: 0.5,
+      });
+    }
   }
 }
 
@@ -227,6 +238,12 @@ function Togglebutton(principleNum) {
   if (!(principleNum in principleStates)) return;
 
   principleStates[principleNum] = !principleStates[principleNum];
+  if (principleStates[principleNum]) {
+    document.getElementById("prinicpleNum").innerHTML = Number(document.getElementById("prinicpleNum").innerHTML) + 1;
+  }
+  else {
+    document.getElementById("prinicpleNum").innerHTML = Number(document.getElementById("prinicpleNum").innerHTML) - 1;
+  }
   updateAllArrowColors();
 }
 
@@ -239,6 +256,20 @@ const flowAnim = new Konva.Animation((frame) => {
 
 flowAnim.start();
 
-function Playbutton() {
-  this.value = "pause_circle";
+function Playbutton(btn) {
+  if (btn.value == "pause_circle") {
+    btn.value = "play_arrow";
+  }
+  else {
+    btn.value = "pause_circle";
+    void btn.offsetWidth; 
+  }
+
+  btn.classList.toggle('pulsate');
+
+  for (let i = 0; i < connections.length; i++) {
+      const arrow = arrowMap.get(connections[i].id).arrow;
+      console.log(arrow.attrs.value);
+    }
+  
 }

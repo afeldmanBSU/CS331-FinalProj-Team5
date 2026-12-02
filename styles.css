@@ -55,12 +55,46 @@ body {
   font-family: 'Roboto', Arial, sans-serif;
 }
 
+header {
+  position: absolute;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  top: 0px;
+  width: 100vw;
+  height: 5vh;
+  z-index: 100;
+  background-color: #1d2027;
+  border-bottom: 1px solid #4f5668;
+
+}
+
+h1 {
+  color: white;
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+#header1 {
+  padding-left: 10%;
+}
+
+#header2 {
+  
+}
+
+h2 {
+  color: white;
+  font-weight: 600;
+}
+
 article {
   display: grid;
   grid-template-columns: 1fr 6fr;
 }
 
-section {
+#stageContainer {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -69,9 +103,12 @@ section {
 }
 
 label {
-  display: block;
-  font-weight: 300;
+  display: grid;
+  font-weight: 600;
+  color: white;
   margin-bottom: 0.5rem;
+  align-self: center;
+  margin-left: 1rem;
 }
 
 #container {
@@ -82,6 +119,33 @@ label {
   display: grid;
   align-content: center;
   justify-content: center;
+  background-color: #1d2027;
+}
+
+form {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding-left: 10%;
+  padding-right: 10%;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  row-gap: 3rem;
+}
+
+.switchContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  justify-content: center;
+  width: 80%;
+  height: 100%;
+  border: 2px solid #22345e;
+  background-color: #0f172aa4;
+  border-radius: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
 }
 
 #playButton {
@@ -90,8 +154,30 @@ label {
   right: 5%;
   width: 5rem;
   height: 5rem;
-  background-color: green;
-  border-radius: 1rem;
+  background-color: orange;
+  border-width: 0rem;
+  box-shadow: 0 0 0 5px rgba(255, 166, 0, 0.562);
+  border-radius: 5rem;
+  cursor: pointer;
+}
+
+.pulsate {
+  animation: pulse-animation 5s infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: rotate(0deg);
+    box-shadow: 0 0 0 5px rgba(255, 166, 0, 0.562);
+  }
+  50% {
+    transform: rotate(0deg);
+    box-shadow: 0 0 0 5px rgba(255, 51, 0, 0.562);
+  }
+  100% {
+    transform: rotate(0deg);
+    box-shadow: 0 0 0 5px rgba(255, 166, 0, 0.562);
+  }
 }
 
 
@@ -101,6 +187,8 @@ label {
   display: inline-block;
   width: 60px;
   height: 34px;
+  margin-left: 50%;
+  margin-top: 10%;
 }
 
 /* Hide default HTML checkbox */
