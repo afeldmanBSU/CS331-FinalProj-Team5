@@ -1,17 +1,24 @@
 // Data store for nodes and connections
 const nodes = [
-  { id: 'box1', x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: '#2f3744', stroke: 'white', strokeWidth: 1},
-  { id: 'box2', x: 200, y: 500, width: 100, height: 80, text: 'Log In', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
-  { id: 'box3', x: 350, y: 500, width: 100, height: 80, text: 'Landing Page', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
-  { id: 'box4', x: 500, y: 400, width: 100, height: 80, text: 'File Server', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
-  { id: 'box5', x: 500, y: 600, width: 100, height: 80, text: 'User Accounts', color: '#2f3744', stroke: 'white', strokeWidth: 1 }
+  { name: 'Sign Up', id: 1, x: 50, y: 500, width: 100, height: 80, text: 'Sign Up', color: '#2f3744', stroke: 'white', strokeWidth: 1},
+  { name: 'Log In', id: 2, x: 200, y: 500, width: 100, height: 80, text: 'Log In', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'Landing Page', id: 3, x: 350, y: 500, width: 100, height: 80, text: 'Landing Page', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'File Server', id: 4, x: 500, y: 400, width: 100, height: 80, text: 'File Server', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'User Accounts', id: 5, x: 500, y: 600, width: 100, height: 80, text: 'User Accounts', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'Payroll DB', id: 6, x: 700, y: 600, width: 100, height: 80, text: 'Payroll DB', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'Shared Temp', id: 7, x: 700, y: 400, width: 100, height: 80, text: 'Shared Temp', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+  { name: 'Admin Portal', id: 8, x: 900, y: 500, width: 100, height: 80, text: 'Admin Portal', color: '#2f3744', stroke: 'white', strokeWidth: 1 },
+
 ];
 
 const connections = [
-  { id: 'arrow1', from: 'box1', to: 'box2' },
-  { id: 'arrow2', from: 'box2', to: 'box3' },
-  { id: 'arrow3', from: 'box3', to: 'box4' },
-  { id: 'arrow4', from: 'box3', to: 'box5' }
+  { name: 'signup-to-login', id: 'arrow1', from: 'Sign Up', to: 'Log In' },
+  { name: 'login-to-landing', id: 'arrow2', from: 'Log In', to: 'Landing Page' },
+  { name: 'landing-to-file', id: 'arrow3', from: 'Landing Page', to: 'File Server' },
+  { name: 'landing-to-user', id: 'arrow4', from: 'Landing Page', to: 'User Accounts' },
+  { name: 'file-to-shared', id: 'arrow5', from: 'File Server', to: 'Shared Temp' },
+  { name: 'user-to-payroll', id: 'arrow6', from: 'User Accounts', to: 'Payroll DB' },
+  { name: 'landing-to-admin', id: 'arrow7', from: 'Landing Page', to: 'Admin Portal' },
 ];
 
 // Create a stage (container for all layers)
@@ -68,7 +75,8 @@ nodes.forEach(data => {
   });
 
   const rect = new Konva.Rect({
-    id: `${data.id}-rect`,
+    id: `${data.id}`,
+    name: data.name,
     width: data.width,
     height: data.height,
     fill: data.color,
@@ -89,7 +97,7 @@ nodes.forEach(data => {
   });
 
   group.on('mouseover', function changeStroke() {
-    const targetRect = this.findOne(`#${data.id}-rect`);
+    const targetRect = this.findOne(`#${data.name}`);
     if (!targetRect) return;
     targetRect.stroke('#f88e38');
     targetRect.fill('#f88e388a');
@@ -99,7 +107,7 @@ nodes.forEach(data => {
   });
 
   group.on('mouseout', function resetStroke() {
-    const targetRect = this.findOne(`#${data.id}-rect`);
+    const targetRect = this.findOne(`#${data.name}`);
     if (!targetRect) return;
     targetRect.stroke(defaultStroke);
     targetRect.fill('#2f3744');
@@ -113,7 +121,7 @@ nodes.forEach(data => {
   fgLayer.add(group);
 
   // Store reference
-  nodeMap.set(data.id, group);
+  nodeMap.set(data.name, group);
 
   // Rerender arrows whenever ANY box moves
   group.on('dragmove', updateAllArrows);
@@ -123,6 +131,7 @@ nodes.forEach(data => {
 connections.forEach(conn => {
   const arrow = new Konva.Arrow({
     id: conn.id,
+    name: conn.name,
     x: 0,
     y: 0,
     points: [0, 0, 0, 0],
@@ -136,7 +145,7 @@ connections.forEach(conn => {
   });
 
   bgLayer.add(arrow);
-  arrowMap.set(conn.id, { arrow, from: conn.from, to: conn.to });
+  arrowMap.set(conn.name, { arrow, from: conn.from, to: conn.to });
 });
 
 // 3. Central update function
@@ -160,28 +169,28 @@ function updateAllArrows() {
 
 // Initial draw
 updateAllArrows();
-numPrinciples = 3;
+numPrinciples = 8;
 
-
-principle1List = [1, 1, 0, 0];
-principle2List = [1, 0, 0, 1];
-principle3List = [0, 0, 1, 1];
-principle4List = [1, 1, 0, 0];
-principle5List = [1, 0, 0, 1];
-principle6List = [0, 0, 1, 1];
-principle7List = [1, 1, 0, 0];
-principle8List = [1, 0, 0, 1];
+// signup->login, login->landingpage, landingpage->fileserver, landingpage->useraccounts, fileserver->sharedtemp, useraccounts->payrolldb, landingpage->adminportal
+principle1List = [0, 0, 1, 1, 0, 1, 1];
+principle2List = [0, 0, 0, 0, 0, 0, 1];
+principle3List = [0, 0, 0, 0, 0, 1, 1];
+principle4List = [0, 1, 0, 0, 1, 0, 0];
+principle5List = [0, 0, 0, 0, 1, 0, 0];
+principle6List = [0, 0, 1, 1, 0, 0, 0];
+principle7List = [1, 1, 0, 0, 0, 0, 0];
+principle8List = [1, 1, 0, 1, 0, 0, 0];
 
 
 const principleLists = {
   1: principle1List,
   2: principle2List,
   3: principle3List,
-  4: principle1List,
-  5: principle2List,
-  6: principle3List,
-  7: principle1List,
-  8: principle2List,
+  4: principle4List,
+  5: principle5List,
+  6: principle6List,
+  7: principle7List,
+  8: principle8List,
 };
 
 const principleStates = {
@@ -197,7 +206,7 @@ const principleStates = {
 
 function updateAllArrowColors() {
   for (let i = 0; i < connections.length; i++) {
-    const arrow = arrowMap.get(connections[i].id).arrow;
+    const arrow = arrowMap.get(connections[i].name).arrow;
 
     let associatedCount = 0;
     let allTrue = true;
@@ -250,13 +259,13 @@ function Togglebutton(principleNum) {
 const flowAnim = new Konva.Animation((frame) => {
   const offset = -(frame.time / 1000) * 40;
   for (const conn of connections) {
-    arrowMap.get(conn.id)?.arrow.dashOffset(offset);
+    arrowMap.get(conn.name)?.arrow.dashOffset(offset);
   }
 }, bgLayer);
 
 flowAnim.start();
 
-function Playbutton(btn) {
+async function Playbutton(btn)  {
   if (btn.value == "pause_circle") {
     btn.value = "play_arrow";
   }
@@ -267,9 +276,27 @@ function Playbutton(btn) {
 
   btn.classList.toggle('pulsate');
 
+  const dict = new Map();
   for (let i = 0; i < connections.length; i++) {
-      const arrow = arrowMap.get(connections[i].id).arrow;
-      console.log(arrow.attrs.value);
+      const arrow = arrowMap.get(connections[i].name).arrow;
+      dict.set(arrow.attrs.name, arrow.attrs.value);
     }
+
+  const json = JSON.stringify(Object.fromEntries(dict), null, 2);
   
+  const dataToSend = json;
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dataToSend)
+    });
+
+    const reply = await response.json();
+    console.log("Python responded:", reply);
+  } catch (err) {
+    console.error("Could not reach Python script. Is it running?", err);
+  }
+
 }
