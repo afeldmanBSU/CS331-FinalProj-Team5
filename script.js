@@ -56,10 +56,6 @@ bgLayer.add(bgRect);
 // Add it to the layer FIRST so it stays in the background
 bgLayer.add(bgRect)
 
-stage.on('dragmove', () => {
-  background.absolutePosition({ x: 0, y: 0 });
-});
-
 const nodeMap = new Map(); // Quick lookup by ID: id -> Konva.Group
 const arrowMap = new Map(); // Quick lookup by ID: id -> Konva.Arrow
 
@@ -97,7 +93,7 @@ nodes.forEach(data => {
   });
 
   group.on('mouseover', function changeStroke() {
-    const targetRect = this.findOne(`#${data.name}`);
+    const targetRect = this.findOne(`#${data.id}`);
     if (!targetRect) return;
     targetRect.stroke('#f88e38');
     targetRect.fill('#f88e388a');
@@ -107,7 +103,7 @@ nodes.forEach(data => {
   });
 
   group.on('mouseout', function resetStroke() {
-    const targetRect = this.findOne(`#${data.name}`);
+    const targetRect = this.findOne(`#${data.id}`);
     if (!targetRect) return;
     targetRect.stroke(defaultStroke);
     targetRect.fill('#2f3744');
