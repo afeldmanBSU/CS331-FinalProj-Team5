@@ -1,6 +1,31 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import threading
+import os
+import anthropic
+
+# Use Claude if an API key is set, otherwise run in dummy mode
+if os.environ.get("ANTHROPIC_API_KEY"):
+    client = anthropic.Anthropic()
+    print("Claude mode: using your API key")
+else:
+    client = None
+    print("DUMMY MODE: no API key found, using pre-written reports")
+
+# Function for entering "dummy" mode, simply lists vulnerable nodes
+def make_dummy_story(data):
+    if len(data["principlesOff"]) == 0:
+        return "RedWarden Hacker. Every design principle was active, so every door was locked. Attack failed."
+
+    story = "RedWarden Hacker (dummy mode). These principles were turned off: "
+    story += ", ".join(data["principlesOff"]) + ".\n\n"
+
+    for connection in data["connections"]:
+        if data["connections"][connection] == 0:
+            story += "I broke through the connection from " + connection + ".\n"
+
+    story += "\nI stole the data from every system I reached."
+    return story
 
 class DataHandler(BaseHTTPRequestHandler):
     # Allow browser requests from local HTML files (CORS preflight)
@@ -19,13 +44,40 @@ class DataHandler(BaseHTTPRequestHandler):
 
         # --- YOUR PYTHON LOGIC HERE ---
         print("Button clicked! Received data:", data)
+        
+        # Prompt instructions for Claude
+        prompt = (
+            "You are a a redhat hacker with the name RedWarden. Make up a short attack story against this "
+            "fictional company network. The security design principles that are turned OFF are: "
+            + str(data["principlesOff"])
+            + ". Each connection is 1 if it is secure and 0 if it is vulnerable: "
+            + str(data["connections"])
+            + ". Only attack through the vulnerable connections, and say which principle "
+            "being off let you do each step. End by saying what was stolen. "
+            "Write in plain text with no markdown and no real hacking commands.")
 
-        # Send confirmation back to JavaScript
+        # Dummy mode: use dummy function else: Send prompt to Claude
+        if client is None:
+            story = make_dummy_story(data)
+        else:
+            message = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=1000,
+            messages=[{"role": "user", "content": prompt}]
+            )
+
+            # Return story from claude
+            story = ""
+            for block in message.content:
+                if block.type == "text":
+                    story += block.text
+
+        # Send confirmation back to JavaScript / Send Claudes report to JavaScript
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Type", "application/json")
         self.end_headers()
-        self.wfile.write(json.dumps({"status": "ok"}).encode("utf-8"))
+        self.wfile.write(json.dumps({"status": "ok", "story": story}).encode("utf-8"))
 
     # Optional: Silence default terminal request logs
     def log_message(self, format, *args):
