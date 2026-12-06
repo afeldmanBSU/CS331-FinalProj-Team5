@@ -247,3 +247,25 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+
+/* Panel for Claudes report */
+#storyPanel {
+  display: none;
+  position: absolute;
+  top: 12%;
+  right: 2%;
+  width: 30%;
+  max-height: 70%;
+  overflow-y: auto;
+  padding: 1rem;
+  background-color: #1d2027;
+  border: 2px solid #22345e;
+  border-radius: 0.5rem;
+  color: white;
+  line-height: 1.4;
+  z-index: 100;
+}
+
+#storyPanel h2 {
+  margin-bottom: 0.5rem;
+}

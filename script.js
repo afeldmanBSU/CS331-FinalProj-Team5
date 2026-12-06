@@ -275,12 +275,26 @@ async function Playbutton(btn)  {
   const dict = new Map();
   for (let i = 0; i < connections.length; i++) {
       const arrow = arrowMap.get(connections[i].name).arrow;
-      dict.set(arrow.attrs.name, arrow.attrs.value);
+      dict.set(connections[i].from + " to " + connections[i].to, arrow.attrs.value); // Sending entire names rather than short names
     }
 
-  const json = JSON.stringify(Object.fromEntries(dict), null, 2);
-  
-  const dataToSend = json;
+  // Created an Array to retrieve all 8 principles and their state, only added if false
+  const offPrinciples = [];
+  for (let j = 1; j <= numPrinciples; j++) {
+    if (!principleStates[j]) {
+      offPrinciples.push(document.getElementsByClassName("switchLabel")[j - 1].innerHTML);
+    }
+  }
+
+  // Package data turned into object and off principles
+  const dataToSend = {
+    connections: Object.fromEntries(dict),
+    principlesOff: offPrinciples
+  };
+
+  // Visuals
+  document.getElementById("storyPanel").style.display = "block";
+  document.getElementById("storyText").innerText = "Hacking in progress...";
 
   try {
     const response = await fetch("http://127.0.0.1:8000", {
@@ -291,8 +305,14 @@ async function Playbutton(btn)  {
 
     const reply = await response.json();
     console.log("Python responded:", reply);
+    //Claudes reply
+    document.getElementById("storyText").innerText = reply.story;
   } catch (err) {
     console.error("Could not reach Python script. Is it running?", err);
   }
+
+  // Resets button after Claude finishes report
+  btn.value = "play_arrow";
+  btn.classList.remove('pulsate');
 
 }
