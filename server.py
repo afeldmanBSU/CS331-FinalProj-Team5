@@ -56,7 +56,8 @@ class DataHandler(BaseHTTPRequestHandler):
             + str(data["guardedBy"])
             + ". Only attack through the vulnerable connections. For each step, only blame a principle "
             "that is both turned off and protects that connection. End by saying what was stolen. "
-            "Write in plain text with no markdown and no real hacking commands.")
+            "Write in plain text with no markdown and no real hacking commands."
+            "Keep the story to about 200 words.")
 
         # Dummy mode: use dummy function else: Send prompt to Claude
         if client is None:
