@@ -285,11 +285,24 @@ async function Playbutton(btn)  {
       offPrinciples.push(document.getElementsByClassName("switchLabel")[j - 1].innerHTML);
     }
   }
+  
+  //Created array to retrieve "guards" of each node by its respective principle
+    const guards = {};
+  for (let i = 0; i < connections.length; i++) {
+    const names = [];
+    for (let j = 1; j <= numPrinciples; j++) {
+      if (principleLists[j][i] == 1) {
+        names.push(document.getElementsByClassName("switchLabel")[j - 1].innerHTML);
+      }
+    }
+    guards[connections[i].from + " to " + connections[i].to] = names;
+  }
 
-  // Package data turned into object and off principles
+  // Package data turned into object and off principles and guarded connections
   const dataToSend = {
     connections: Object.fromEntries(dict),
-    principlesOff: offPrinciples
+    principlesOff: offPrinciples,
+    guardedBy: guards
   };
 
   // Visuals
