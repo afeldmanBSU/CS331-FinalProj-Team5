@@ -42,7 +42,7 @@ See the project report (PDF) for the full design, results, and analysis.
 2. Install the Python dependencies:
 
    ```
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 ---
@@ -54,7 +54,7 @@ The attacker runs in one of two modes, chosen automatically when the server star
 | Mode | When | What you get |
 |---|---|---|
 | **Dummy mode** | No API key is set | A pre-written report listing each exposed connection. No API key or cost. |
-| **Live mode** | `ANTHROPIC_API_KEY` is set | Claude (Sonnet 5.5) writes an attack story that explains which missing principle allowed each step. Uses paid API calls. |
+| **Live mode** | `ANTHROPIC_API_KEY` is set | Claude (Sonnet 5.5) writes an attack story of about 200 words that explains which missing principle allowed each step. Uses paid API calls. |
 
 **Dummy mode needs no configuration.** Skip to Running.
 
@@ -106,7 +106,7 @@ These commands set the key for the current window only, so it is never saved to 
 2. **Watch the diagram.** Each connection turns red when any principle guarding it is off, and stays green while all of its principles are on. Component boxes can be dragged.
 3. **Press the orange Play button** (bottom right). The report panel shows "Hacking in progress..." and then RedWarden's report. Click the panel to close it.
 
-The server terminal logs every request it receives, showing each connection's state (1 = secure, 0 = vulnerable) and the list of disabled principles.
+The server terminal logs every request it receives, showing each connection's state (1 = secure, 0 = vulnerable), the list of disabled principles, and the principles guarding each connection (`guardedBy`).
 
 ---
 
@@ -128,7 +128,7 @@ The report's functional tests (Section 7.1) can be repeated in dummy mode. For e
 | 10 | Separation of Privilege, Least Astonishment | Sign Up to Log In, Log In to Landing, User Accounts to Payroll DB, Landing to Admin Portal |
 | 11 | All except Least Privilege and Open Design | All seven |
 
-The live-mode results (report Section 7.2) used the configurations from tests 4 and 10. Live reports vary from run to run.
+The live-mode results (report Section 7.2) used the configurations from tests 4 and 10. With test 10, check that RedWarden blames the two login steps on Least Astonishment. Live reports vary from run to run.
 
 ---
 
@@ -145,8 +145,7 @@ The live-mode results (report Section 7.2) used the configurations from tests 4 
 
 ## Known issues
 
-- **Live reports can be cut off mid-sentence.** The exact cause was not confirmed; the 1,000-token output limit in `server.py` is the most likely suspect. Dummy mode is not affected.
-- **With more than one principle off, live mode can blame the wrong principle for a step**, because the prompt does not tell Claude which principles guard which connection.
+- **Live reports vary from run to run**, and a story can describe a route the diagram doesn't have (for example, reaching the payroll database from the admin portal).
 - **The canvas does not resize** when the browser window changes size. Reload the page after resizing.
 
 ---
